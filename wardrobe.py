@@ -1,29 +1,64 @@
 class ClothingItem:
-    def __init__(self, item_id, name, brand, color):
-        self.id = item_id
-        self.name = name
-        self.brand = brand
-        self.color = color
-        self.is_clean = True
+    def __init__(self, brand: str, color: str):
+        self._brand = brand
+        self._color = color
+        self._is_clean = True
+
 
     def mark_as_dirty(self):
-        self.is_clean = False
+        self._is_clean = False
 
-    def mark_as_clean(self):
-        self.is_clean = True
+    def wash(self):
+        self._is_clean = True
+
+    def get_is_clean(self):
+        return self._is_clean
 
 
 class Top(ClothingItem):
-    def __init__(self, item_id, name, brand, color, sleeve_length):
-        super().__init__(item_id, name, brand, color)
+    def __init__(self, brand: str, color: str, sleeve_length: str):
+        super().__init__(brand, color)
         self.sleeve_length = sleeve_length
 
-top1 = Top(1, "Tshirt", "Nike","Black","Short")
-top2 = Top(2, "Shirt", "Polo","Black","Long")
-top3 = Top(1, "Sweater", "H&M","Sky blue","Full")
 
-top1.mark_as_dirty()
+class Bottom(ClothingItem):
+    def __init__(self, brand: str, color: str, waist_size: int):
+        super().__init__(brand, color)
+        self.waist_size = waist_size
 
-print(top1.name, top1.brand, top1.color, top1.sleeve_length, top1.is_clean)
-print(top2.name, top2.brand, top2.color, top2.sleeve_length, top2.is_clean)
-print(top3.name, top3.brand, top3.color, top3.sleeve_length, top3.is_clean)
+
+class Shoe(ClothingItem):
+    def __init__(self, brand: str, color: str, size: float, shoe_type: str, heel_height: int):
+        super().__init__(brand, color)
+        self.size = size
+        self.type = shoe_type
+        self.heel_height = heel_height
+
+
+class Outfit:
+    def __init__(self, name: str, top: Top, bottom: Bottom, shoes: Shoe):
+        self._name = name
+        self._top = top
+        self._bottom = bottom
+        self._shoes = shoes
+
+    def can_wear(self) -> bool:
+        return (self._top.get_is_clean() and
+                self._bottom.get_is_clean() and
+                self._shoes.get_is_clean())
+
+
+if __name__ == "__main__":
+    my_shirt = Top("Nike", "Blue", "Short")
+    my_jeans = Bottom("Levi's", "Black", 32)
+    my_sneakers = Shoe("Adidas", "White", 10.5, "Sneaker", 0)
+
+    monday_outfit = Outfit("Monday Power Suit", my_shirt, my_jeans, my_sneakers)
+
+    print(f"Can I wear my outfit? {monday_outfit.can_wear()}")
+
+    my_shirt.mark_as_dirty()
+    print(f"Can I wear it after spilling coffee? {monday_outfit.can_wear()}")
+
+    my_shirt.wash()
+    print(f"Can I wear it after laundry day? {monday_outfit.can_wear()}")
